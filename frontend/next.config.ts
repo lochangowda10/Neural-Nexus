@@ -14,10 +14,13 @@ const nextConfig: NextConfig = {
   },
   allowedDevOrigins: ["127.0.0.1", "localhost", "*.trycloudflare.com"],
   async rewrites() {
+    const verifierUrl = (
+      process.env.VERIFIER_URL || "http://127.0.0.1:8000"
+    ).replace(/\/$/, "");
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8000/api/:path*",
+        destination: `${verifierUrl}/api/:path*`,
       },
     ];
   },
