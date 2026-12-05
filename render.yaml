@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: satyaseal-api
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SATYASEAL_CORS_ORIGINS
+        value: "*"

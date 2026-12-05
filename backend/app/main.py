@@ -65,6 +65,12 @@ def config(env, default):
         raise HTTPException(503, f"Verifier configuration unavailable: {env}.") from exc
 
 
+@app.get("/")
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "satyaseal"}
+
+
 @app.post("/api/v1/verify")
 def verify(file: UploadFile = File(...)):
     started = time.perf_counter()

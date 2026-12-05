@@ -29,7 +29,7 @@ export class VerifyApiError extends Error {
 
 export const IS_MOCK_MODE = process.env.NEXT_PUBLIC_USE_MOCK === "true";
 
-const REQUEST_TIMEOUT_MS = 20_000;
+const REQUEST_TIMEOUT_MS = 45_000;
 
 function sleepWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
