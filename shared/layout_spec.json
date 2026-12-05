@@ -1,0 +1,118 @@
+{
+  "canvas": [
+    1240,
+    1754
+  ],
+  "marker_centers": {
+    "0": [
+      110,
+      110
+    ],
+    "1": [
+      1130,
+      110
+    ],
+    "2": [
+      1130,
+      1644
+    ],
+    "3": [
+      110,
+      1644
+    ]
+  },
+  "marker_size": 110,
+  "qr_bbox": [
+    840,
+    1240,
+    236,
+    236
+  ],
+  "font": "DejaVuSansMono-Bold.ttf",
+  "fields": {
+    "id": {
+      "label": "Certificate ID",
+      "bbox": [
+        170,
+        325,
+        900,
+        76
+      ],
+      "text_offset": [
+        14,
+        14
+      ],
+      "font_size": 42
+    },
+    "n": {
+      "label": "Name",
+      "bbox": [
+        170,
+        470,
+        900,
+        76
+      ],
+      "text_offset": [
+        14,
+        14
+      ],
+      "font_size": 42
+    },
+    "u": {
+      "label": "USN",
+      "bbox": [
+        170,
+        615,
+        900,
+        76
+      ],
+      "text_offset": [
+        14,
+        14
+      ],
+      "font_size": 42
+    },
+    "p": {
+      "label": "Program",
+      "bbox": [
+        170,
+        760,
+        900,
+        76
+      ],
+      "text_offset": [
+        14,
+        14
+      ],
+      "font_size": 42
+    },
+    "g": {
+      "label": "CGPA",
+      "bbox": [
+        170,
+        905,
+        900,
+        76
+      ],
+      "text_offset": [
+        14,
+        14
+      ],
+      "font_size": 42
+    },
+    "d": {
+      "label": "Issue date",
+      "bbox": [
+        170,
+        1050,
+        900,
+        76
+      ],
+      "text_offset": [
+        14,
+        14
+      ],
+      "font_size": 42
+    }
+  }
+}

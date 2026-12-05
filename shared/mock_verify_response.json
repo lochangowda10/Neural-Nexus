@@ -1,0 +1,131 @@
+{
+  "verdict": "ALTERED",
+  "verdict_code": "FIELD_MISMATCH",
+  "confidence_notes": "Signature verified. 1 of 6 fields failed OCR or ink checks.",
+  "timing_ms": 412,
+  "crypto": {
+    "qr_detected": true,
+    "token_version": "SS1",
+    "issuer_id": "bmsce_reg_2026",
+    "issuer_name": "B.M.S. College of Engineering — Office of Controller of Examinations",
+    "issuer_trusted": true,
+    "signature_valid": true,
+    "raw_token": "SS1.bmsce_reg_2026.MOCK_PAYLOAD.MOCK_SIGNATURE",
+    "signed_payload": {
+      "id": "BMS26-041",
+      "n": "LOCHAN GOWDA T M",
+      "u": "1BM25AD029",
+      "p": "B.E. AI & DS",
+      "g": "8.14",
+      "d": "2026-12-05"
+    }
+  },
+  "geometry": {
+    "aruco_detected_ids": [0, 1, 2, 3],
+    "blur_score": 184.5,
+    "warped_image_b64": null
+  },
+  "fields": [
+    {
+      "key": "id",
+      "label": "Certificate ID",
+      "status": "PASS",
+      "bbox_norm": [0.1371, 0.1853, 0.7258, 0.0433],
+      "expected_value": "BMS26-041",
+      "observed_ocr": "BMS26-041",
+      "ocr_match": true,
+      "foreign_ink_score": 0.0,
+      "missing_ink_score": 0.0,
+      "pen_color_detected": false,
+      "reason": "OCR and ink checks passed.",
+      "crop_captured_b64": "",
+      "crop_expected_b64": "",
+      "crop_diff_b64": ""
+    },
+    {
+      "key": "n",
+      "label": "Name",
+      "status": "PASS",
+      "bbox_norm": [0.1371, 0.268, 0.7258, 0.0433],
+      "expected_value": "LOCHAN GOWDA T M",
+      "observed_ocr": "LOCHAN GOWDA T M",
+      "ocr_match": true,
+      "foreign_ink_score": 0.0,
+      "missing_ink_score": 0.0,
+      "pen_color_detected": false,
+      "reason": "OCR and ink checks passed.",
+      "crop_captured_b64": "",
+      "crop_expected_b64": "",
+      "crop_diff_b64": ""
+    },
+    {
+      "key": "u",
+      "label": "USN",
+      "status": "PASS",
+      "bbox_norm": [0.1371, 0.3506, 0.7258, 0.0433],
+      "expected_value": "1BM25AD029",
+      "observed_ocr": "1BM25AD029",
+      "ocr_match": true,
+      "foreign_ink_score": 0.0,
+      "missing_ink_score": 0.0,
+      "pen_color_detected": false,
+      "reason": "OCR and ink checks passed.",
+      "crop_captured_b64": "",
+      "crop_expected_b64": "",
+      "crop_diff_b64": ""
+    },
+    {
+      "key": "p",
+      "label": "Program",
+      "status": "PASS",
+      "bbox_norm": [0.1371, 0.4333, 0.7258, 0.0433],
+      "expected_value": "B.E. AI & DS",
+      "observed_ocr": "B.E. AI & DS",
+      "ocr_match": true,
+      "foreign_ink_score": 0.0,
+      "missing_ink_score": 0.0,
+      "pen_color_detected": false,
+      "reason": "OCR and ink checks passed.",
+      "crop_captured_b64": "",
+      "crop_expected_b64": "",
+      "crop_diff_b64": ""
+    },
+    {
+      "key": "g",
+      "label": "CGPA",
+      "status": "TAMPERED",
+      "bbox_norm": [0.1371, 0.516, 0.7258, 0.0433],
+      "expected_value": "8.14",
+      "observed_ocr": "9.14",
+      "ocr_match": false,
+      "foreign_ink_score": 0.142,
+      "missing_ink_score": 0.011,
+      "pen_color_detected": true,
+      "reason": "OCR read '9.14', signed value is '8.14'. Additional ink detected. Colored ink cluster detected.",
+      "crop_captured_b64": "",
+      "crop_expected_b64": "",
+      "crop_diff_b64": ""
+    },
+    {
+      "key": "d",
+      "label": "Issue date",
+      "status": "PASS",
+      "bbox_norm": [0.1371, 0.5986, 0.7258, 0.0433],
+      "expected_value": "2026-12-05",
+      "observed_ocr": "2026-12-05",
+      "ocr_match": true,
+      "foreign_ink_score": 0.0,
+      "missing_ink_score": 0.0,
+      "pen_color_detected": false,
+      "reason": "OCR and ink checks passed.",
+      "crop_captured_b64": "",
+      "crop_expected_b64": "",
+      "crop_diff_b64": ""
+    }
+  ],
+  "explanation": {
+    "source": "template",
+    "summary": "Signature verified. 1 of 6 fields failed OCR or ink checks.",
+    "recommended_action": "Request issuer re-verification."
+  }
+}
