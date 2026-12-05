@@ -1,0 +1,31 @@
+{
+  "verdict": "UNREADABLE",
+  "verdict_code": "FIDUCIAL_MISSING",
+  "confidence_notes": "Bottom-Right marker missing (detected [0, 1, 2]); perspective warp aborted before forensic diff.",
+  "timing_ms": 148,
+  "crypto": {
+    "qr_detected": false,
+    "token_version": null,
+    "raw_token": null,
+    "issuer_id": null,
+    "issuer_name": null,
+    "issuer_trusted": null,
+    "signature_valid": null,
+    "signed_payload": null
+  },
+  "geometry": {
+    "aruco_detected_ids": [
+      0,
+      1,
+      2
+    ],
+    "blur_score": 41.2,
+    "warped_image_b64": null
+  },
+  "fields": null,
+  "explanation": {
+    "source": "template",
+    "summary": "Verification stopped at Gate 1 (Quality & Geometry). Only 3 of 4 required ArUco corner fiducial markers were visible and motion blur fell below the forensic threshold (41.2 < 85.0).",
+    "recommended_action": "Retake the photograph on a flat, well-lit surface ensuring all four corner markers are sharp and inside the guide reticle."
+  }
+}

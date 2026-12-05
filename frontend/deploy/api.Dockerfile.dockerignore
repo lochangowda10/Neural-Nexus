@@ -1,9 +1,0 @@
-**
-!backend/
-!backend/pyproject.toml
-!backend/uv.lock
-!backend/app/
-!backend/app/*.py
-!backend/assets/
-!backend/assets/fonts/
-!backend/assets/fonts/*
