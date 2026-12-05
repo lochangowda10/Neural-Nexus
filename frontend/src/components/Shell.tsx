@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { Fingerprint, BookOpen, Layers3 } from "lucide-react";
+import { BookOpen, Fingerprint, Layers3 } from "lucide-react";
+
 export function Header({ guide = false }: { guide?: boolean }) {
   return (
-    <header>
+    <header className="topbar">
       <div className="top wrap">
         <Link className="brand" href="/" aria-label="SatyaSeal home">
           <span className="brand-icon">
-            <Fingerprint size={28} strokeWidth={1.8} />
+            <Fingerprint size={20} strokeWidth={2} />
           </span>
-          SatyaSeal
+          <span className="brand-text">
+            SatyaSeal<sup>v1</sup>
+          </span>
         </Link>
         <nav aria-label="Main navigation">
           <Link aria-current={!guide ? "page" : undefined} href="/">
@@ -18,22 +21,23 @@ export function Header({ guide = false }: { guide?: boolean }) {
             System guide
           </Link>
         </nav>
-        <a className="method-link" href="/guide#method">
-          <BookOpen size={16} /> Verification method
-        </a>
+        <Link className="method-link" href="/guide#method">
+          <BookOpen size={15} /> Verification method
+        </Link>
       </div>
     </header>
   );
 }
+
 export function Footer() {
   return (
-    <footer>
+    <footer className="site-footer">
       <div className="wrap foot">
         <span>
-          <Fingerprint size={16} /> SatyaSeal
+          <Fingerprint size={15} /> SatyaSeal · Paper-Carried Cryptographic Forensics
         </span>
         <span>
-          <Layers3 size={14} /> Stateless verification
+          <Layers3 size={14} /> Stateless Ed25519 + ArUco + Ink-Mask Engine
         </span>
       </div>
     </footer>

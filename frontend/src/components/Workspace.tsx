@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import {
   Aperture,
   ArrowDownToLine,
@@ -21,25 +22,30 @@ import {
 } from "lucide-react";
 import { accept, validateFile } from "@/lib/upload";
 import type { VerifyResponse } from "@/types/api";
-import Seal from "./Seal";
+import LayersStack from "./LayersStack";
 import { Header, Footer } from "./Shell";
+
 const Report = dynamic(() => import("./Report"), {
-  loading: () => <p role="status">Opening evidence…</p>,
+  loading: () => <p role="status">Opening forensic evidence…</p>,
 });
+
 const samples = [
   {
     id: "genuine",
     label: "Genuine certificate",
-    hint: "Original signed document",
+    hint: "Valid Ed25519 signature & clean ink",
+    badge: "VERIFIED",
     Icon: BadgeCheck,
   },
   {
     id: "altered",
     label: "Altered certificate",
-    hint: "Modified printed CGPA",
+    hint: "Modified printed CGPA vs signed QR",
+    badge: "ALTERED",
     Icon: FileScan,
   },
 ] as const;
+
 export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
   const picker = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null),
@@ -50,16 +56,19 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
     [error, setError] = useState("");
   const [report, setReport] = useState<VerifyResponse | null>(null),
     [fileName, setFileName] = useState("");
+
   useEffect(() => () => request.current?.abort(), []);
   useEffect(() => {
     if (report) resultEl.current?.focus();
   }, [report]);
+
   function cancel() {
     request.current?.abort();
     request.current = null;
     setBusy(false);
     setError("Scan cancelled. You can choose another document.");
   }
+
   async function scan(source: File | string) {
     if (request.current) return;
     const controller = new AbortController();
@@ -149,6 +158,7 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
       }
     }
   }
+
   function choose(files: FileList | null) {
     if (!files?.length || busy) return;
     if (files.length !== 1) {
@@ -157,6 +167,7 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
     }
     void scan(files[0]);
   }
+
   return (
     <>
       <a href="#intake" className="skip">
@@ -168,24 +179,47 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
           <div className="hero-inner wrap">
             <div className="hero-copy">
               <span className="kicker">
-                <span className="rule" /> DOCUMENT INTELLIGENCE
+                <span className="rule" /> STATELESS PAPER FORENSICS
               </span>
               <h1>
-                Document
+                Cryptographic truth.
                 <br />
-                <em>forensics.</em>
+                <em>Physical ink proof.</em>
               </h1>
               <p>
-                Verify a certificate’s digital signature and inspect its printed
-                fields for signs of alteration.
+                Verify Ed25519 signatures embedded on paper, rectify phone
+                perspective with ArUco fiducials, and isolate millimeter-level
+                pen edits with zero database lookups.
               </p>
-              <a href="#intake" className="primary">
-                <ScanLine size={18} /> Start verification
-              </a>
+              <div className="hero-actions">
+                <a href="#intake" className="primary">
+                  <ScanLine size={17} /> Start verification
+                </a>
+                <Link href="/guide" className="secondary-pill">
+                  How it works
+                </Link>
+              </div>
+              <div className="hero-metrics">
+                <div>
+                  <strong>Ed25519</strong>
+                  <span>Offline signature</span>
+                </div>
+                <i />
+                <div>
+                  <strong>ArUco 4×4</strong>
+                  <span>Perspective warp</span>
+                </div>
+                <i />
+                <div>
+                  <strong>OCR + Ink</strong>
+                  <span>Dual-layer diff</span>
+                </div>
+              </div>
             </div>
-            <Seal />
+            <LayersStack />
           </div>
         </section>
+
         <div className="wrap workarea" id="intake">
           <div className="workspace-heading">
             <div>
@@ -195,16 +229,17 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
               <h2>Scan workspace</h2>
             </div>
             <span className="privacy">
-              <LockKeyhole size={14} /> Stateless scan
+              <LockKeyhole size={14} /> Stateless scan · No server storage
             </span>
           </div>
+
           <div className="intake-grid">
             <section className="panel intake">
               <div className="cardtitle">
                 <span className="tile">
-                  <FileUp />
+                  <FileUp size={18} />
                 </span>
-                <h3>Upload a document</h3>
+                <h3>Upload or capture</h3>
               </div>
               <div
                 className={
@@ -224,6 +259,7 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
                   choose(e.dataTransfer.files);
                 }}
               >
+                {busy && <div className="scan-beam" aria-hidden="true" />}
                 <div className="upload-symbol">
                   {busy ? (
                     <LoaderCircle className="spin" />
@@ -232,7 +268,7 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
                   )}
                 </div>
                 <strong>
-                  {busy ? "Inspecting document…" : "Drop your certificate here"}
+                  {busy ? "Running forensic gates…" : "Drop certificate here"}
                 </strong>
                 <span>
                   {busy
@@ -284,20 +320,21 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
                 />
               </div>
             </section>
+
             <section className="panel sample-panel">
               <div className="cardtitle">
                 <span className="tile">
-                  <Layers3 />
+                  <Layers3 size={18} />
                 </span>
-                <h3>Sample documents</h3>
+                <h3>Instant stage samples</h3>
               </div>
-              <p>
+              <p className="panel-sub">
                 {hasSamples
-                  ? "Run a real scan with a prepared certificate."
+                  ? "Run a live end-to-end scan against a prepared certificate."
                   : "Sample sheets are disabled on this deployment. Upload an issued certificate to scan."}
               </p>
               <div className="samples">
-                {samples.map(({ id, label, hint, Icon }) => (
+                {samples.map(({ id, label, hint, badge, Icon }) => (
                   <button
                     key={id}
                     disabled={busy || !hasSamples}
@@ -305,10 +342,13 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
                     onClick={() => scan(id)}
                   >
                     <span className="sample-icon">
-                      <Icon size={21} />
+                      <Icon size={20} />
                     </span>
-                    <span>
-                      <b>{label}</b>
+                    <span className="sample-copy">
+                      <b>
+                        {label}
+                        <em className={"sample-tag tag-" + id}>{badge}</em>
+                      </b>
                       <small>{hint}</small>
                     </span>
                     <ScanLine className="sample-scan" size={17} />
@@ -317,6 +357,7 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
               </div>
             </section>
           </div>
+
           <div className="sr" role="status">
             {busy
               ? "Scanning " + fileName
@@ -324,6 +365,7 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
                 ? "Scan complete. " + report.verdict
                 : ""}
           </div>
+
           {error && (
             <div role="alert" className="error">
               <CircleAlert size={19} />
@@ -333,24 +375,26 @@ export default function Workspace({ hasSamples }: { hasSamples: boolean }) {
               </button>
             </div>
           )}
+
           <div ref={resultEl} tabIndex={-1} className="result-anchor">
             {report && <Report report={report} file={fileName} />}
           </div>
+
           <div className="method-strip">
             <span>
-              <Aperture /> Geometry
+              <Aperture size={15} /> Gate 1 · Geometry
             </span>
             <i />
             <span>
-              <ShieldCheck /> Signature
+              <ShieldCheck size={15} /> Gate 2 · Ed25519
             </span>
             <i />
             <span>
-              <Fingerprint /> Ink analysis
+              <Fingerprint size={15} /> Gate 3 · Ink Diff
             </span>
             <i />
             <span>
-              <FileBadge /> Verdict
+              <FileBadge size={15} /> Gate 4 · Verdict
             </span>
           </div>
         </div>
