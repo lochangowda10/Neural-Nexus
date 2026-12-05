@@ -1,0 +1,13 @@
+filename,verdict,verdict_code,flagged_field_keys,case
+01-genuine.png,VERIFIED,ALL_CHECKS_PASSED,,Original sheet
+02-genuine.pdf,VERIFIED,ALL_CHECKS_PASSED,,Single-page PDF
+03-rotated.jpg,VERIFIED,ALL_CHECKS_PASSED,,Rotated JPEG
+04-angled.png,VERIFIED,ALL_CHECKS_PASSED,,Simulated perspective
+05-edited-cgpa.png,ALTERED,FIELD_MISMATCH,g,Signed 9.14 printed 8.14
+06-swapped-name.png,ALTERED,FIELD_MISMATCH,n,Valid QR with different printed name
+07-blue-ink.png,ALTERED,FIELD_MISMATCH,g,blue-ink over CGPA
+08-erasure.png,ALTERED,FIELD_MISMATCH,g,erasure over CGPA
+09-unknown-issuer.png,UNTRUSTED_ISSUER,UNTRUSTED_ISSUER,,Unregistered issuer
+10-invalid-signature.png,INVALID_SIGNATURE,INVALID_SIGNATURE,,Signature fails for configured public key
+11-missing-corner.png,UNREADABLE,MISSING_MARKER,,Bottom-right marker missing
+12-missing-qr.png,UNREADABLE,QR_UNREADABLE,,QR absent
