@@ -1,19 +1,28 @@
 import { z } from "zod";
 
-export const VerdictSchema = z.enum([
-  "VERIFIED",
-  "ALTERED",
-  "UNTRUSTED",
-  "UNREADABLE",
-]);
+export const VerdictSchema = z
+  .enum([
+    "VERIFIED",
+    "ALTERED",
+    "UNTRUSTED",
+    "UNTRUSTED_ISSUER",
+    "INVALID_SIGNATURE",
+    "UNREADABLE",
+  ])
+  .transform((val): "VERIFIED" | "ALTERED" | "UNTRUSTED" | "UNREADABLE" => {
+    if (val === "UNTRUSTED_ISSUER" || val === "INVALID_SIGNATURE") {
+      return "UNTRUSTED";
+    }
+    return val;
+  });
 
-export type Verdict = z.infer<typeof VerdictSchema>;
+export type Verdict = "VERIFIED" | "ALTERED" | "UNTRUSTED" | "UNREADABLE";
 
 export const FieldStatusSchema = z
   .string()
   .transform((val): "OK" | "TAMPERED" | "REVIEW" => {
     const upper = val.toUpperCase();
-    if (upper === "OK") return "OK";
+    if (upper === "OK" || upper === "PASS" || upper === "MATCH") return "OK";
     if (upper === "TAMPERED") return "TAMPERED";
     return "REVIEW";
   });
