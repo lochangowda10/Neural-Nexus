@@ -9,7 +9,9 @@ import {
   AlertTriangle,
   Clock,
   Building2,
+  FileDown,
 } from "lucide-react";
+import { downloadForensicReport } from "@/lib/reportExport";
 import { VerdictEmblem } from "@/components/brand/SatyaIcons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -240,6 +242,14 @@ export function VerdictBanner({
           </div>
 
           <div className="no-print flex flex-wrap items-center gap-3 self-start lg:self-center shrink-0">
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => downloadForensicReport(result)}
+            >
+              <FileDown className="h-4 w-4" />
+              <span>Download Report</span>
+            </Button>
             <Button variant="outline" size="lg" onClick={onReset}>
               <RotateCcw className="h-4 w-4" />
               <span>Verify another document</span>

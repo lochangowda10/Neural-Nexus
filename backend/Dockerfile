@@ -14,7 +14,7 @@ COPY backend/ /app/backend/
 COPY shared/ /app/shared/
 
 WORKDIR /app/backend
-RUN uv sync --locked --no-dev \
+RUN uv sync --locked \
     && uv run python -c "from rapidocr_onnxruntime import RapidOCR; RapidOCR()"
 
 EXPOSE 8000

@@ -6,6 +6,8 @@ import Lenis from "lenis";
 import {
   AlertTriangle,
   ArrowDown,
+  FilePlus2,
+  History,
   Moon,
   RotateCcw,
   ScanLine as ScanLineIcon,
@@ -19,6 +21,7 @@ import {
   CaptureZone,
   type SelectedSubmission,
 } from "@/components/CaptureZone";
+import { IssuerStudio } from "@/components/IssuerStudio";
 import { ScanSequence } from "@/components/ScanSequence";
 import { VerdictBanner } from "@/components/VerdictBanner";
 import { ForensicCanvas } from "@/components/ForensicCanvas";
@@ -144,8 +147,25 @@ export default function HomePage() {
   const { theme, toggleTheme } = useTheme();
   const [state, dispatch] = useReducer(reducer, { phase: "idle" });
   const [soundEnabled, setSoundEnabled] = useState(false); // muted by default
+  const [studioTab, setStudioTab] = useState<"verify" | "issue">("verify");
+  const [sessionScans, setSessionScans] = useState<
+    Array<{
+      id: string;
+      filename: string;
+      verdict: VerifyResponse["verdict"];
+      verdict_code: string;
+      timing_ms: number;
+      at: string;
+    }>
+  >([]);
   const abortRef = useRef<AbortController | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (state.phase === "scanning" || state.phase === "result") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [state.phase]);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -221,6 +241,21 @@ export default function HomePage() {
           scenarioHint: submission.scenarioHint,
           signal: controller.signal,
         });
+        setSessionScans((prev) => [
+          {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            filename: submission.file.name,
+            verdict: result.verdict,
+            verdict_code: result.verdict_code,
+            timing_ms: result.timing_ms ?? 0,
+            at: new Date().toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }),
+          },
+          ...prev.slice(0, 9),
+        ]);
         dispatch({ type: "API_SUCCEEDED", result });
       } catch (err) {
         if (err instanceof VerifyApiError && err.code === "ABORTED") {
@@ -463,7 +498,7 @@ export default function HomePage() {
                             Trust the seal.
                           </motion.h1>
                         </div>
-                        <div className="overflow-hidden">
+                        <div className="overflow-hidden pb-2">
                           <motion.p
                             initial={reduced ? undefined : { y: "100%" }}
                             animate={{ y: 0 }}
@@ -472,7 +507,7 @@ export default function HomePage() {
                               delay: 0.1,
                               ease: SATYA_EASE,
                             }}
-                            className="font-serif italic text-[clamp(2.7rem,6vw,4.95rem)] leading-[0.95] tracking-tight text-[var(--accent)]"
+                            className="font-serif italic text-[clamp(2.7rem,6vw,4.95rem)] leading-[1.02] tracking-tight text-[var(--accent)]"
                           >
                             Verify the paper.
                           </motion.p>
@@ -576,19 +611,131 @@ export default function HomePage() {
                 <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                   <div>
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                      Optical Intake Platen
+                      {studioTab === "verify"
+                        ? "Optical Intake Platen"
+                        : "Institution Issuance & Attack Simulator"}
                     </span>
                     <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[var(--paper)]">
-                      Submit a certificate or test a live attack scenario.
+                      {studioTab === "verify"
+                        ? "Submit a certificate or test a live attack scenario."
+                        : "Generate signed certificates, simulate tampering, or revoke IDs."}
                     </h2>
                   </div>
-                  <div className="hidden sm:block w-40 h-2.5 calibration-ruler opacity-60" aria-hidden="true" />
+
+                  <div
+                    role="tablist"
+                    aria-label="Workspace mode"
+                    className="inline-flex rounded-sm border border-[var(--line-strong)] bg-[var(--ink-900)] p-1 gap-1"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={studioTab === "verify"}
+                      onClick={() => setStudioTab("verify")}
+                      className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] cursor-pointer transition-colors ${
+                        studioTab === "verify"
+                          ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] font-semibold"
+                          : "text-[var(--paper-muted)] hover:text-[var(--paper)]"
+                      }`}
+                    >
+                      <ScanLineIcon className="h-3.5 w-3.5" />
+                      <span>Verify Document</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={studioTab === "issue"}
+                      onClick={() => setStudioTab("issue")}
+                      className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] cursor-pointer transition-colors ${
+                        studioTab === "issue"
+                          ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] font-semibold"
+                          : "text-[var(--paper-muted)] hover:text-[var(--paper)]"
+                      }`}
+                    >
+                      <FilePlus2 className="h-3.5 w-3.5" />
+                      <span>Issue &amp; Attack Lab</span>
+                    </button>
+                  </div>
                 </div>
 
-                <CaptureZone
-                  onSubmitFile={runVerification}
-                  onSelectDemo={handleSelectDemo}
-                />
+                {studioTab === "verify" ? (
+                  <CaptureZone
+                    onSubmitFile={runVerification}
+                    onSelectDemo={handleSelectDemo}
+                  />
+                ) : (
+                  <IssuerStudio onVerifyGenerated={runVerification} />
+                )}
+
+                {sessionScans.length > 0 && (
+                  <div className="mt-6 rounded-md border border-[var(--line)] bg-[var(--ink-900)]/80 p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
+                        <History className="h-3.5 w-3.5" />
+                        <span>
+                          Session Audit Log ({sessionScans.length} live scan
+                          {sessionScans.length === 1 ? "" : "s"})
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-2 font-mono text-[10px]">
+                        <span className="text-[var(--seal)]">
+                          VERIFIED:{" "}
+                          {
+                            sessionScans.filter((s) => s.verdict === "VERIFIED")
+                              .length
+                          }
+                        </span>
+                        <span className="text-[var(--tamper)]">
+                          ALTERED:{" "}
+                          {
+                            sessionScans.filter((s) => s.verdict === "ALTERED")
+                              .length
+                          }
+                        </span>
+                        <span className="text-[var(--untrusted)]">
+                          UNTRUSTED:{" "}
+                          {
+                            sessionScans.filter(
+                              (s) => s.verdict === "UNTRUSTED"
+                            ).length
+                          }
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {sessionScans.slice(0, 6).map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between gap-2 rounded-sm border border-[var(--line)] bg-[var(--ink-950)]/70 px-3 py-2 font-mono text-[10px]"
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-[var(--paper)]">
+                              {item.filename}
+                            </div>
+                            <div className="text-[var(--paper-muted)]">
+                              {item.verdict_code} · {item.timing_ms} ms ·{" "}
+                              {item.at}
+                            </div>
+                          </div>
+                          <Badge
+                            variant={
+                              item.verdict === "VERIFIED"
+                                ? "verified"
+                                : item.verdict === "ALTERED"
+                                ? "altered"
+                                : item.verdict === "UNTRUSTED"
+                                ? "untrusted"
+                                : "unreadable"
+                            }
+                          >
+                            {item.verdict}
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </section>
 
               {/* 4. Interactive Physical Blind-Spot Showcase (#anatomy) */}
